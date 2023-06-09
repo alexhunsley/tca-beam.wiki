@@ -1,6 +1,6 @@
 # Transitive descent thing for deeper hierarchies
 
-Given a very simple text file (or similar depiction in one line of text), could parse it to walk the tree and use the existing HOR builder to build deeper structure, one parent<-->children link at a time:
+Given a very simple text file (or similar depiction in one line of text 😬), could parse it to walk the tree and use the existing HOR builder to build deeper structure, one parent<-->children link at a time:
 
 ```
 SuperReducer
