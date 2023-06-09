@@ -17,3 +17,4 @@ The existence of children nodes above implies the parent reducer is a higher-ord
 
 Leaf nodes are simple reducers. Sibling leaf nodes know nothing about each other.
 
+You might not want to actually create a hierarchy of folders on disk, since modular etc and things might move around. Maybe one folder deep for each reducer, etc.
