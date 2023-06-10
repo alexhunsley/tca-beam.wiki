@@ -1,8 +1,8 @@
 # Here be dragons
 
-## Transitive descent thing for deeper hierarchies
+## --make-hor for generating deep hierarchies
 
-Given a very simple text file (or similar depiction in one line of text 😬), could parse it to walk the tree and use the existing HOR builder to build deeper structure, one parent<-->children link at a time:
+Given a very simple text file, we could parse it to walk the tree and use the existing HOR builder (`--make-hor`) to build the deep structure, one parent-->children link at a time:
 
 ```
 SuperReducer
@@ -17,6 +17,41 @@ ReducerWhichIsSiblingToSuper
 
 The existence of children nodes above implies the parent reducer is a higher-order (`Scope` etc).
 
-Leaf nodes are simple reducers. Sibling leaf nodes know nothing about each other.
+Leaf nodes are simple reducers. Sibling nodes know nothing about each other.
 
 You might not want to actually create a hierarchy of folders on disk, since modular etc and things might move around. Maybe one folder deep for each reducer, etc.
+
+## Example
+
+Given this tree of reducers:
+
+```
+A
+B
+ C
+ D
+  E
+F
+ G
+ H
+```
+
+We generate a list of leaf nodes at the root (just 'A' in this case) and create those as simple reducers.
+
+Then we generate breadth-first list of (node, [child_node]), i.e.:
+
+```
+(B, [C, D])
+(F, [G, H])
+(D, [E])
+```
+
+and call existing `make_hor(node, [node])` in project using these, in that BF order.
+
+This will create the correct file contents. It will also however write some nodes (D and G) twice: first as a child with simple reducer contents, then later as a HOR with appropriate contents.
+
+To avoid these double writes, and hence remove the breadth-first requirement (so any write order is ok), we can prefix nodes with e.g. `_` to mean "use this as state/action etc in parent HOR generation but don't generate a file for it as a child reducer". (That is a function we might want in the text tree input file anyway, to allow partial generation of trees when you add a HOR for already existing child node code.)
+
+Which nodes should get prefixed with `_`? We process the above `node-->[node]` list and prefix every node name in a child list with `_` if it appears anywhere as a parent (HOR).
+
+
