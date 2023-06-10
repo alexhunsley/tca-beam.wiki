@@ -1,6 +1,6 @@
 # Here be dragons
 
-## --make-hor for generating deep hierarchies
+## Using --make-hor for generating deep hierarchies
 
 Given a very simple text file, we could parse it to walk the tree and use the existing HOR builder (`--make-hor`) to build the deep structure, one parent-->children link at a time:
 
