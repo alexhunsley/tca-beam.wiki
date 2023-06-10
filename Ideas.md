@@ -61,3 +61,7 @@ def prepend_matching_elements(data):
     return [(key, [('-' + val) if val in keys else val for val in values]) for key, values in data]
 ```
 
+## No previews
+It’s not worth trying to generate all previews in tree gen mode; there are issues with making a store that requires asubstore to be passed in.
+
+In fact, review the generation of views generally in tree gen mode. Might make sense for lowest HORs in tree to have views made, but not elsewhere.
