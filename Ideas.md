@@ -46,7 +46,7 @@ Then we generate breadth-first list of (node, [child_node]), i.e.:
 (D, [E])
 ```
 
-and call existing `make_hor(node, [node])` in project using these, in that BF order.
+and call existing `make_hor(node, [node])` in project using these, in that breadth-first order.
 
 This will create the correct file contents. It will also however write some nodes (D and G) twice: first as a child with simple reducer contents, then later as a HOR with appropriate contents.
 
