@@ -52,6 +52,12 @@ This will create the correct file contents. It will also however write some node
 
 To avoid these double writes, and hence remove the breadth-first requirement (so any write order is ok), we can prefix nodes with e.g. `_` to mean "use this as state/action etc in parent HOR generation but don't generate a file for it as a child reducer". (That is a function we might want in the text tree input file anyway, to allow partial generation of trees when you add a HOR for already existing child node code.)
 
-Which nodes should get prefixed with `_`? We process the above `node-->[node]` list and prefix every node name in a child list with `_` if it appears anywhere as a parent (HOR).
+Which nodes should get prefixed with `_`? We process the above list of `node-->[node]` and prefix every node name in a child list with `_` if it appears anywhere as a parent (HOR). Expressed as a python comprehension, the code is:
 
+```
+# takes a [(str, [str])], e.g. [('apple', ['banana', 'apple', 'cherry']), ('banana', ['apple', 'banana', 'cherry'])]
+def prepend_matching_elements(data):
+    keys = [t[0] for t in data]
+    return [(key, [('-' + val) if val in keys else val for val in values]) for key, values in data]
+```
 
