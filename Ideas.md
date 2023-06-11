@@ -66,20 +66,3 @@ def prepend_matching_elements(data):
 It’s not worth trying to generate previews (or indeed all previews) in tree gen mode; there are issues with making a store that requires a substore to be passed in.
 
 In fact, review the generation of views generally in tree gen mode. Might make sense for lowest HORs in tree to have views made, but not elsewhere.
-
-# Possibly useful
-
-`.beam` file: use . instead of spaces; text tree as above. `//` is a comment. Any comment after reducer name gets put into the source file.
-
-jinja template editor with preview? Be nice to have cursor also showing on preview at most appropriate place?
-
-http://jinja.quantprogramming.com — limited doc size though.
-
-ChatGPT on flask and nodeJS for live reloading of edited templates:
-
-https://chat.openai.com/c/f828c9d6-17b2-4943-a890-1cfebb620cfe
-
-On webStorm:
-
-https://stackoverflow.com/a/63856165
-
