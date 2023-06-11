@@ -26,14 +26,15 @@ You might not want to actually create a hierarchy of folders on disk, since modu
 Given this tree of reducers:
 
 ```
-A
-B
- C
- D
-  E
-F
- G
- H
+.
+├── A
+├── B
+│   ├── C
+│   └── D
+│       └── E
+└── F
+    ├── G
+    └── H
 ```
 
 We generate a list of leaf nodes at the root (just 'A' in this case) and create those as simple reducers.
