@@ -75,6 +75,11 @@ jinja template editor with preview? Be nice to have cursor also showing on previ
 
 http://jinja.quantprogramming.com — limited doc size though.
 
-Good answer, webStorm:
+ChatGPT on flask and nodeJS for live reloading of edited templates:
+
+https://chat.openai.com/c/f828c9d6-17b2-4943-a890-1cfebb620cfe
+
+On webStorm:
 
 https://stackoverflow.com/a/63856165
+
