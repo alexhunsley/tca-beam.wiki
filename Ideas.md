@@ -66,3 +66,5 @@ def prepend_matching_elements(data):
 It’s not worth trying to generate previews (or indeed all previews) in tree gen mode; there are issues with making a store that requires a substore to be passed in.
 
 In fact, review the generation of views generally in tree gen mode. Might make sense for lowest HORs in tree to have views made, but not elsewhere.
+
+There might be particular situations where generating subviews in main reducer is legit, see tabs example at https://pointfreeco.github.io/swift-composable-architecture/main/documentation/composablearchitecture/performance/#View-stores.
